@@ -1,0 +1,14 @@
+import bolichito.*
+import personas.*
+import objetos.*
+
+describe "test Bolichito"{
+    test "el bolichito tiene la remera en la vidriera y la pelota en el mostrador, entonces puede ofrecerle algo a Estefanía (la remera) y a Juan (la pelota) pero no a Luisa" {
+        enVidriera.objeto(remera)
+        enMostrador.objeto(pelota)
+
+        assert.that(bolichito.leGustariaA(estefania))
+        assert.that(bolichito.leGustariaA(juan))
+        assert.notThat(bolichito.leGustariaA(luisa))
+    }
+}

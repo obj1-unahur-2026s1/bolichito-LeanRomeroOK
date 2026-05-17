@@ -1,0 +1,48 @@
+import personas.*
+import objetos.*
+import colores.*
+
+describe "Rosa test" {
+  test "cosas que le gustan a rosa(pelota, remera y muñeco)" {
+    assert.that(rosa.gustar(pelota))
+    assert.that(rosa.gustar(remera))
+    assert.that(rosa.gustar(muñeco))
+  }
+
+    test "cosas que no le gustan a rosa(biblioteca y placa)" {
+        assert.notThat(rosa.gustar(biblioteca))
+        assert.notThat(rosa.gustar(placa))
+    }
+
+}
+
+describe "Estefania test"{
+    test "Le gusta una placa roja de cualquier peso o la biblioteca"{
+        placa.color(rojo)
+        assert.that(estefania.gustar(placa) || estefania.gustar(biblioteca))
+    }
+
+    test "No le gusta una pelota, ni el muñeco"{
+        assert.notThat(estefania.gustar(pelota) && estefania.gustar(muñeco))
+    }
+}
+
+describe "Luisa test" {
+  test "Le gusta la placa o el muñeco" {
+    assert.that(luisa.gustar(placa) || luisa.gustar(muñeco))  
+  }
+
+  test "No le gusta la remera ni la pelota"{
+    assert.notThat(luisa.gustar(remera) || luisa.gustar(pelota))
+  }
+}
+
+describe "Juan test"{
+    test "Le puede gustar una pelota, un muñeco o una placa"{
+        assert.that(juan.gustar(pelota) || juan.gustar(muñeco) || juan.gustar(placa))
+    }
+
+    test "No le gusta la remera ni la biblioteca"{
+        assert.notThat(juan.gustar(remera) || juan.gustar(biblioteca))
+    }
+}
